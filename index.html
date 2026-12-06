@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الخامس: الأمن الوقائي وانتقاء المصادر الرقمية - منصة محترف</title>
+<style>
+:root{--navy:#1b3f8f;--blue:#3b73c9;--gold:#ffb938;--green:#22b573;--red:#ef4b4b;--ink:#1c2340}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;font-size:24px;line-height:1.7;color:var(--ink);background:linear-gradient(135deg,#bfe3ff,#ffe9b0,#d6f5d6,#bfe3ff);background-size:400% 400%;animation:bg 18s ease infinite;overflow-x:hidden}
+@keyframes bg{50%{background-position:100% 50%}}
+.fl{position:fixed;top:-60px;font-size:34px;opacity:.55;animation:fall linear infinite;pointer-events:none;z-index:0}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:16px}
+header{text-align:center}
+header img{width:130px;height:130px;border-radius:50%;background:#fff;border:6px solid var(--gold);box-shadow:0 6px 0 var(--navy);object-fit:cover;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+h1{font-size:34px;margin:8px 0;color:var(--navy)}
+.card{background:#fff;border:5px solid var(--navy);border-radius:28px;padding:20px 24px;margin:14px 0;box-shadow:0 8px 0 var(--navy)}
+.card h2{margin:0 0 8px;font-size:32px;color:var(--blue)}
+.card li{margin:8px 0}
+.tag{display:inline-block;background:var(--gold);border-radius:30px;padding:2px 18px;font-weight:800;margin:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.box{background:#eef5ff;border:4px dashed var(--blue);border-radius:20px;padding:12px;text-align:center;font-weight:700}
+.box b{display:block;font-size:46px}
+.fact{background:#e3fbee;border-color:var(--green)}.opin{background:#fff0e0;border-color:var(--gold)}
+.btn{font-family:inherit;font-size:26px;font-weight:800;border:0;border-radius:60px;padding:12px 30px;margin:6px;cursor:pointer;color:#fff;background:var(--blue);box-shadow:0 6px 0 var(--navy);transition:transform .1s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--navy)}
+.btn.go{background:var(--green);box-shadow:0 6px 0 #127a4d}
+.btn.q{background:var(--red);box-shadow:0 6px 0 #a02020;font-size:30px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.btn:disabled{opacity:.4;cursor:default}
+.nav{text-align:center}
+.bar{height:22px;background:#fff;border:4px solid var(--navy);border-radius:20px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));transition:width .4s}
+.opt{display:block;width:100%;text-align:right;font-family:inherit;font-size:24px;font-weight:700;background:#fff;border:4px solid var(--blue);border-radius:20px;padding:10px 18px;margin:10px 0;cursor:pointer;color:var(--ink)}
+.opt:hover{background:#eef5ff}
+.opt.ok{background:#c9f7de;border-color:var(--green);animation:pop .4s}
+.opt.no{background:#ffd6d6;border-color:var(--red);animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.05)}}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.sec{color:var(--red);font-weight:800}
+.fb{font-size:28px;font-weight:800;min-height:48px;text-align:center}
+.stars{font-size:60px;text-align:center}
+.hide{display:none}
+.conf{position:fixed;top:-30px;font-size:30px;z-index:9;animation:fall 2.4s linear forwards;pointer-events:none}
+@media(max-width:600px){body{font-size:21px}h1{font-size:27px}.opt{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="data:image/jpeg;base64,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RRQAUUUUAFFFFABRRRQAUUUUAFBoooAwfG2i6lreimy0fXZtCujNHJ9rhiV22qwLJg9mHFN8H6Jqmjx6gNV1+fWmub17iBpoVQ28bdIhjqB+H0FdBiir55cvL0I5Fzcw3y07op/Cjy4/+ea/lTqKguw0IgBAReevFARB0RR+FOooAb5cf9xfyo8uP+4v5U6igLDfLj/uL+VKVUnJUE+uKWigApGAYYYAj3paKAG+XH/cX8qNiYxsXH0p1FAWE2IRjauB2xXlfiP4Pp4s+IVt4n8W681/Z2RAtNMgtBDEqhtwDNuJbnr0zjsOK9VoxWlOrOk7wdiJ04z0khgjQ9UUn6UoRACAi8+1OorMuw3y4/8Anmv5UeXH/wA81/KnUUBYb5cf9xfyo8uP/nmv5U6igLDSiHqi8e1GxMY2Lge1OooCwiqqjCgD6CloooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//9k=" alt="شعار منصة محترف">
+<h1>🚀 الدرس الخامس: الأمن الوقائي وانتقاء المصادر الرقمية</h1>
+<div><span class="tag">الصف الخامس الابتدائي</span><span class="tag">الوحدة الثانية: احتياطات الأمن والسلامة الرقمية</span></div>
+</header>
+<div class="bar"><i id="pb"></i></div>
+<div id="app"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const emo=['⭐','🛡️','🔒','🌟','💻','🎈'];
+for(let i=0;i<10;i++){const e=document.createElement('div');e.className='fl';e.textContent=emo[i%6];e.style.left=(i*10+2)+'%';e.style.animationDuration=(9+i*1.5)+'s';e.style.animationDelay=(-i*2)+'s';document.body.appendChild(e)}
+let AC;function beep(f,d,t){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const good=()=>{beep(660,.12);setTimeout(()=>beep(880,.2),120)},bad=()=>beep(180,.35,'sawtooth');
+function confetti(){for(let i=0;i<24;i++){const c=document.createElement('div');c.className='conf';c.textContent=emo[i%6];c.style.left=Math.random()*95+'%';c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
+
+const pages=[
+{h:'🎯 أهداف الدرس',b:`<p>في نهاية هذا الدرس سأكون قادرًا على أن:</p><ul><li>أشرح مفهوم <b>الأمن الوقائي</b>.</li><li>أستخدم أدوات تكنولوجيا المعلومات والاتصالات ومصادرها لدعم عمليات صنع القرار.</li><li>أتجنب إدخال بياناتي في صفحات غير آمنة.</li></ul><div class="box">🤖 سؤال للتفكير: كيف يمكنك التأكد من أن مصادر المعلومات التي تجدها على الإنترنت صحيحة؟</div>`},
+{h:'🛡️ الأمن الوقائي',b:`<p>هو مجموعة من <b>الإجراءات والتدابير</b> التي يتم اتخاذها <b>مسبقًا</b> لحماية الأفراد أو المؤسسات أو الأنظمة من المخاطر والتهديدات <b>قبل حدوثها</b>.</p><p>يهدف إلى:</p><ul><li>منع المشكلات.</li><li>تقليل فرص وقوع الحوادث أو الاختراقات.</li></ul><p>يمنع المشكلات من خلال:</p><div class="grid"><div class="box"><b>📋</b>التخطيط الجيد</div><div class="box"><b>📢</b>نشر الوعي</div><div class="box"><b>🔐</b>استخدام وسائل الحماية المناسبة</div></div>`},
+{h:'⭐ أهمية الأمن الوقائي',b:`<div class="grid"><div class="box"><b>1️⃣</b>الحفاظ على سلامة المعلومات والأجهزة والأشخاص.</div><div class="box"><b>2️⃣</b>تقليل الخسائر المادية والمعنوية.</div><div class="box"><b>3️⃣</b>توفير بيئة آمنة ومستقرة؛ سواء في الحياة اليومية أو عند استخدام التكنولوجيا والإنترنت.</div></div>`},
+{h:'🔎 علاقة المصادر الرقمية بالأمن الوقائي',b:`<p>ترتبط المصادر الرقمية بالأمن الوقائي من خلال توفير:</p><ul><li>المعلومات الصحيحة.</li><li>إرشادات تساعد على حماية الأفراد والمؤسسات من المخاطر الرقمية.</li></ul>`},
+{h:'🥇 الخطوة الأولى: اختيار المصادر المعتمدة والموثوقة',b:`<p>المصادر يمكن أن تكون:</p><ul><li>موقعًا إلكترونيًا أوصى به معلمك، مثل: <b>بنك المعرفة المصري</b>.</li><li>عنوانًا إلكترونيًا (URL) تدخله مباشرة.</li></ul><div class="box">💡 إذا واجهتك صعوبة في العثور على مصدر جيد، فاسأل معلمك أو أحد أفراد أسرتك لمساعدتك.</div>`},
+{h:'🥈 الخطوة الثانية: الفرق بين الحقائق والآراء',b:`<div class="grid"><div class="box fact"><b>📘</b>الحقائق<br>عبارات يمكن إثبات صحتها أو خطئها، ويمكن للجميع أن يتفقوا عليها.</div><div class="box opin"><b>💭</b>الآراء<br>وجهات نظر ومعتقدات شخصية، ويمكن الجدال حولها.</div></div><div class="box">💡 يجب أن يركز بحثك على الحقائق.</div>`},
+{h:'🥉 الخطوة الثالثة: التأكد من صحة المعلومات',b:`<ul><li>يجب التأكد من صحة المعلومات من <b>أكثر من مرجع</b>.</li><li>إذا كنت تستخدم مصادر عدة، فمن الأفضل التأكد من:<br>✅ أنها متفقة فيما بينها (إذا ذكر مصدر واحد شيئًا لا نعتبره حقيقة ونسلم بها).<br>✅ أن جميع المصادر موثوقة.<br>✅ أنها مستندة إلى حقائق لا آراء.</li></ul>`},
+{h:'📚 المصادر الموثوقة',b:`<p>يمكن أن تكون:</p><div class="grid"><div class="box"><b>📊</b>رسومات بيانية</div><div class="box"><b>🗺️</b>خرائط</div><div class="box"><b>🌐</b>مواقع نصية</div><div class="box"><b>🗄️</b>قواعد بيانات</div><div class="box"><b>📁</b>سجلات</div><div class="box"><b>🖼️</b>صور</div><div class="box"><b>🎨</b>مخططات معلوماتية (Infographics)</div><div class="box"><b>📋</b>جداول</div><div class="box"><b>🎬</b>فيديوهات</div></div><div class="box">كل هذه المصادر يمكن أن تكون مفيدة في عرض الأفكار بشكل واضح وموثوق.<br>⚠️ لاحظ أن: يجب عليك استخدام المصادر الرقمية الموثوقة والتمييز بين الحقائق والآراء والتأكد من صحة المعلومات.</div>`},
+{h:'🔐 إرشادات لتجنب إدخال بياناتك في صفحات مجهولة',b:`<ul><li>🌐 يجب التأكد أولًا من صحة الموقع الإلكتروني قبل كتابة أي معلومات شخصية أو مالية.</li><li>🔒 يفضل فحص عنوان الموقع والتأكد من وجود علامة القفل بجوار الرابط.</li><li>📧 عدم الضغط على الروابط المرسلة من مصادر غير معروفة أو رسائل مشبوهة.</li><li>🛡️ استخدام برامج الحماية وتحديث المتصفح باستمرار.</li><li>🔑 عدم مشاركة كلمات المرور أو بيانات البطاقات البنكية إلا عبر مواقع موثوقة ومعروفة.</li></ul>`},
+{h:'🛠️ تطبيق عملي',b:`<p>اختر أحد المواقع الموثوقة من خلال شبكة الإنترنت، ثم اكتب بعض النصائح لزملائك حول كيفية التفرقة بين الحقائق والآراء.</p><p>🎉 أحسنت! أنت جاهز الآن للعب والإجابة عن الأسئلة.</p>`}
+];
+
+const TF=['✓ صحيحة','✗ غير صحيحة'],FO=['حقيقة','رأي'];
+const bank=['المصادر المتعددة','الحقائق','الآراء','القفل','معلمك'];
+const colB=['أولى الخطوات التي تُستخدم عند إجراء البحث','يمكن للجميع أن يتفقوا عليها','مجموعة من الإجراءات والتدابير','الأفضل أن تكون متفقة فيما بينها','أحد المصادر الموثوقة'];
+const S1='أسئلة من التقييمات',S2='أسئلة الكتاب المدرسي',S3='اختبر نفسك';
+const Q=[
+[S1,'يمكن التفرقة بين الحقائق والآراء بسهولة.',TF,0],
+[S2,'للوصول للموقع يتم كتابة محدد موقع المعلومات (URL) في محرك البحث.',TF,1],
+[S2,'للحصول على المواقع الرقمية الموثوقة يُفضل اتباع المواقع المقترحة من معلمك، مثل "بنك المعرفة المصري".',TF,0],
+[S2,'الآراء تنتج عن البحث والملاحظة، ويمكن إثباتها.',TF,1],
+[S2,'يجب استخدام مصادر متعددة أثناء بحثك لضمان معرفتك بكل الحقائق المهمة.',TF,0],
+[S2,'نستخدم المخططات والجداول والخرائط للحصول على حقائق يمكن قياسها.',TF,0],
+[S2,'الحقائق تستند إلى وجهات نظر الشخص وخبراته.',TF,1],
+[S2,'الحقائق (Facts) ...........',['لا يمكن إثباتها','تعتمد على الآراء','لا يمكن برهنتها','يمكن إثباتها'],3],
+[S2,'الآراء (Opinions) ...........',['تحتمل الجدل','تعبر عن حقائق فقط','ثابتة لا يمكن تغييرها','ناتجة عن بحث وقابلة للإثبات'],0],
+[S2,'يُعرف ........... على أنه الإجراءات والتدابير التي يتم اتخاذها مسبقًا لحمايتك من المخاطر الرقمية.',['البرمجيات الخبيثة','برمجيات التخويف','الأمن الوقائي','البصمة الرقمية'],2],
+[S3,'يجب اختيار مصادر موثوقة عند إجراء البحث.',TF,0],
+[S3,'يمكن الاعتماد على أي موقع إلكتروني بدون التأكد من صحته.',TF,1],
+[S3,'السجلات وقواعد البيانات يمكن أن تكون مصادر موثوقة.',TF,0],
+[S3,'يُعتبر بنك المعرفة المصري من المصادر الموثوقة للبحث عن المعلومات.',TF,0],
+[S3,'الأمن الوقائي يعني التعامل مع المشكلات بعد حدوثها فقط.',TF,1],
+[S3,'يكفي الاعتماد على مصدر واحد فقط للتأكد من صحة المعلومات.',TF,1],
+[S3,'يمكن أن تكون الصور مصدرًا للمعلومات.',TF,0],
+[S3,'الخرائط من أنواع المصادر الرقمية.',TF,0],
+[S3,'من الآمن الضغط على الروابط المرسلة من مصادر مجهولة.',TF,1],
+[S3,'المخططات المعلوماتية (Infographics) لا تفيد في عرض الأفكار.',TF,1],
+[S3,'الخطوة الأولى في البحث هي ...........',['كتابة النتائج','اختيار المصادر الموثوقة','طباعة البحث','حذف المعلومات'],1],
+[S3,'أحد الأمثلة على المصادر الموثوقة والمعتمدة ...........',['الموقع العشوائي','تعليقات الإنترنت','الموقع المجهول','بنك المعرفة المصري'],3],
+[S3,'من وسائل تحقيق الأمن الوقائي ...........',['إهمال التحديثات','مشاركة كلمات المرور','نشر الوعي','فتح الروابط المجهولة'],2],
+[S3,'تُعد ........... من أنواع المصادر الرقمية.',['الصور','الألعاب','التلغرافات','الإعلانات'],0],
+[S3,'عند البحث عن المعلومات يجب التركيز على ...........',['الآراء','الحقائق','التخمين','التعليقات'],1],
+[S3,'يمكن استخدام المخططات المعلوماتية في ...........',['الترفيه','عرض الأفكار','حذف البيانات','الطباعة'],1],
+[S3,'أكمل: استخدام ........... أثناء البحث يضمن التأكد من كل الحقائق.',bank,0],
+[S3,'أكمل: عبارات يمكن إثبات صحتها أو خطئها، تسمى ...........',bank,1],
+[S3,'أكمل: وجهات النظر والمعتقدات الشخصية، تسمى ...........',bank,2],
+[S3,'أكمل: وجود علامة ........... بجوار الرابط يدل على أمان الموقع.',bank,3],
+[S3,'أكمل: إن واجهتك صعوبة في العثور على مصدر جيد فيجب سؤال ...........',bank,4],
+[S3,'وصّل: الحقائق',colB,1],
+[S3,'وصّل: الأمن الوقائي',colB,2],
+[S3,'وصّل: الجداول',colB,4],
+[S3,'وصّل: المصادر المتعددة',colB,3],
+[S3,'وصّل: اختيار المصادر',colB,0],
+[S3,'تقوم العناكب ببناء شبكة كبيرة لاصطياد الحشرات.',FO,0],
+[S3,'شُرب الماء مهم لجسم الإنسان.',FO,0],
+[S3,'توجد الأهرامات الثلاثة في مصر.',FO,0],
+[S3,'مصر تقع في قارة إفريقيا.',FO,0],
+[S3,'أحب استخدام الصور أكثر من النصوص في العروض التقديمية.',FO,1]
+];
+const open6=['التأكد من صحة الموقع الإلكتروني قبل كتابة أي معلومات شخصية أو مالية.','فحص عنوان الموقع والتأكد من وجود علامة القفل بجوار الرابط.','عدم الضغط على الروابط المرسلة من مصادر غير معروفة أو رسائل مشبوهة.','استخدام برامج الحماية وتحديث المتصفح باستمرار.','عدم مشاركة كلمات المرور أو بيانات البطاقات البنكية إلا عبر مواقع موثوقة ومعروفة.'];
+
+let p=0,qi=0,score=0,done=false;
+const app=$('#app'),pb=$('#pb');
+function lesson(){
+  pb.style.width=((p+1)/pages.length*100)+'%';
+  const g=pages[p];
+  app.innerHTML=`<div class="card"><h2>${g.h}</h2>${g.b}</div><div class="nav"><button class="btn" id="pv" ${p?'':'disabled'}>▶ السابق</button><span class="tag">${p+1} / ${pages.length}</span><button class="btn go" id="nx" ${p<pages.length-1?'':'disabled'}>التالي ◀</button></div><div class="nav"><button class="btn q" id="qb">🎮 ابدأ الأسئلة</button></div>`;
+  $('#pv').onclick=()=>{beep(440,.08);p--;lesson()};
+  $('#nx').onclick=()=>{beep(520,.08);p++;lesson()};
+  $('#qb').onclick=()=>{good();qi=0;score=0;quiz()};
+}
+function quiz(){
+  if(qi>=Q.length)return result();
+  pb.style.width=(qi/Q.length*100)+'%';
+  const q=Q[qi];
+  app.innerHTML=`<div class="card"><div class="sec">${q[0]} — سؤال ${qi+1} من ${Q.length} &nbsp; ⭐ ${score}</div><h2>${q[1]}</h2><div id="os"></div><div class="fb" id="fb"></div></div><div class="nav"><button class="btn go hide" id="nq">${qi==Q.length-1?'🏁 المراجعة الأخيرة':'السؤال التالي ◀'}</button> <button class="btn" id="bk">📖 العودة للدرس</button></div>`;
+  q[2].forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>pick(i);$('#os').appendChild(b)});
+  $('#bk').onclick=()=>{p=0;lesson()};
+  $('#nq').onclick=()=>{qi++;quiz()};
+}
+function pick(i){
+  const q=Q[qi],bs=document.querySelectorAll('.opt');
+  bs.forEach(b=>b.disabled=true);
+  bs[q[3]].classList.add('ok');
+  if(i==q[3]){score++;good();confetti();$('#fb').textContent='🎉 أحسنت! إجابة صحيحة'}
+  else{bs[i].classList.add('no');bad();$('#fb').textContent='😅 حاول مرة أخرى! الإجابة الصحيحة باللون الأخضر'}
+  $('#nq').classList.remove('hide');
+}
+function result(){
+  pb.style.width='100%';
+  const r=score/Q.length,st=r>=.85?3:r>=.6?2:1;
+  confetti();good();
+  app.innerHTML=`<div class="card"><h2>🏆 النتيجة النهائية</h2><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><p style="text-align:center;font-size:34px;font-weight:800">${score} من ${Q.length}</p></div>
+  <div class="card"><h2>✍️ سؤال أخير: اذكر الإرشادات اللازمة لتجنب إدخال بياناتك في صفحات مجهولة</h2><button class="btn go" id="sh">👀 اعرض الإجابة النموذجية</button><ul id="ans" class="hide">${open6.map(x=>'<li>'+x+'</li>').join('')}</ul></div>
+  <div class="nav"><button class="btn q" id="rt">🔄 العب مرة أخرى</button><button class="btn" id="bk">📖 العودة للدرس</button></div>`;
+  $('#sh').onclick=()=>{$('#ans').classList.remove('hide');good()};
+  $('#rt').onclick=()=>{qi=0;score=0;quiz()};
+  $('#bk').onclick=()=>{p=0;lesson()};
+}
+lesson();
+</script>
+</body>
+</html>
